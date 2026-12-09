@@ -8,7 +8,6 @@ contrast change, noise, different patient mix), and compares **label-free** and
 **label-based** monitors on how fast they raise an alarm and how often they
 raise false ones.
 
-> **Live demo:** _link added after deployment to Hugging Face Spaces._
 
 ![Example run: true AUROC crashes at drift onset; a label-free monitor fires the
 same day, the label-based monitor only a week later](results/timeline_example.png)
