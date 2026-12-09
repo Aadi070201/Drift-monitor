@@ -1,0 +1,11 @@
+monitor,false_alarms_per_60d,cusum_h
+mean_prob,0.9,3.5
+pos_rate,0.95,3.25
+mean_confidence,0.85,3.0
+mean_entropy,1.0,3.0
+ks_score,0.95,2.75
+intensity_shift,0.85,3.25
+sharpness,0.8,3.25
+embedding_maha,0.7,3.0
+auroc,0.95,3.25
+sensitivity,0.95,3.0

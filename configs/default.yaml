@@ -1,0 +1,65 @@
+# Single source of truth for the whole pipeline.
+# One config, fixed seeds, one command per step (see Makefile).
+
+# All downloads (dataset .npz and pretrained weights) stay inside the project.
+paths:
+  data_dir: data            # medmnist .npz files
+  torch_home: data/torch    # torchvision pretrained weights cache (TORCH_HOME)
+  models_dir: models        # trained checkpoint + reference statistics
+  results_dir: results      # precomputed experiment outputs (small files only)
+
+data:
+  dataset: pneumoniamnist   # binary: normal vs pneumonia
+  size: 128                 # 28 / 64 / 128 / 224 ; CPU host, 128 chosen
+  download: true
+
+model:
+  arch: resnet18
+  pretrained: true          # ImageNet-pretrained, adapted to 1-channel input
+  num_classes: 1            # single logit, binary
+  seed: 0
+
+train:
+  epochs: 15
+  batch_size: 64
+  lr: 0.0003
+  weight_decay: 0.0001
+  num_workers: 0            # 0 is safest/most portable on Windows CPU
+  # Decision threshold chosen on val to hit at least this sensitivity:
+  target_sensitivity: 0.90
+
+# Deployment stream sampled from the official test split.
+stream:
+  n_days: 60
+  images_per_day: 200
+  drift_start_day: 20
+  gradual_ramp_days: 10     # for gradual onset: linear ramp to full severity
+
+# Experiment grid: scenario x severity x onset x seed.
+experiment:
+  scenarios: [contrast_shift, noise, blur_resolution, compression, prevalence_shift, none]
+  severities: [low, medium, high]
+  onsets: [abrupt, gradual]
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]  # 20 seeds
+
+# Monitors operating on each day's batch.
+monitors:
+  label_delay_days: 7       # label-based monitors see labels this many days late
+  bootstrap_n: 500          # bootstrap resamples for label-based CI
+
+# Evaluation metrics.
+evaluate:
+  perf_metric: auroc          # metric used to judge whether performance "dropped"
+  perf_drop_threshold: 0.03   # a run "dropped" if baseline - tail mean exceeds this
+  baseline_days: 20           # pre-drift days used as the performance baseline
+  tail_days: 10               # last N days used to judge the final drop
+  n_jobs: 8                   # parallel worker processes for the grid
+
+# Alarm logic (one module, applied identically to every monitor).
+alarms:
+  method: cusum
+  # CUSUM thresholds are calibrated on the no-drift ("none") runs so that the
+  # false-alarm rate is ~1 per 60 days. Calibration writes the chosen k/h here
+  # via results/, these are only fallback defaults.
+  target_false_alarms_per_60d: 1.0
+  cusum_k: 0.5              # slack (in std units), fallback before calibration

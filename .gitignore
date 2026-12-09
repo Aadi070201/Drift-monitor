@@ -1,0 +1,37 @@
+# Downloaded data and model artifacts (kept inside the project, never committed)
+data/
+models/
+.cache/
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environments
+.conda/
+.venv/
+venv/
+
+# Local working notes (session continuity, not part of the deliverable)
+RESUME.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep results/ tracked (small precomputed files only), but ignore large blobs
+results/**/*.pt
+results/**/*.pth
+results/**/*.npz
+# ...except the small example-image sample the deployed app reads.
+!results/sample_images.npz
+*.log

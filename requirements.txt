@@ -1,0 +1,23 @@
+# Pinned to the versions installed in the `validation_project` conda env,
+# so the environment is reproducible. Everything runs on CPU.
+#
+# Note: on Windows, `pip install torch==2.15.0` installs the CPU build by
+# default. For a Linux CPU host (e.g. Hugging Face Spaces) add the CPU index:
+#   pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.15.0
+torchvision==0.29.2
+medmnist==3.0.2
+
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+
+pyyaml==6.0.4
+streamlit==1.68.0
+
+# Dev / test
+pytest==9.2.0
+ruff==0.17.6
